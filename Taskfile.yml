@@ -1,0 +1,81 @@
+version: '3'
+
+vars:
+  NODE_VERSION: v24.11.1
+
+tasks:
+  install:
+    desc: Install dependencies
+    cmd: npm install
+
+  start:
+    desc: Start the server
+    cmd: npm start
+
+  clean:
+    desc: Remove node_modules and clean cache
+    cmd: rm -rf node_modules package-lock.json && npm cache clean --force
+
+  scenario:1:before:
+    desc: Run Scenario 1 (Producer Acks) - Before
+    cmd: npm run scenario:1:before
+
+  scenario:1:after:
+    desc: Run Scenario 1 (Producer Acks) - After
+    cmd: npm run scenario:1:after
+
+  scenario:2:before:
+    desc: Run Scenario 2 (Offset Commit) - Before
+    cmd: npm run scenario:2:before
+
+  scenario:2:after:
+    desc: Run Scenario 2 (Offset Commit) - After
+    cmd: npm run scenario:2:after
+
+  scenario:3:before:
+    desc: Run Scenario 3 (Partitioning) - Before
+    cmd: npm run scenario:3:before
+
+  scenario:3:after:
+    desc: Run Scenario 3 (Partitioning) - After
+    cmd: npm run scenario:3:after
+
+  scenario:4:before:
+    desc: Run Scenario 4 (Rebalances) - Before
+    cmd: npm run scenario:4:before
+
+  scenario:4:after:
+    desc: Run Scenario 4 (Rebalances) - After
+    cmd: npm run scenario:4:after
+
+  scenario:5:before:
+    desc: Run Scenario 5 (Multi Producers/Consumers) - Before
+    cmd: npm run scenario:5:before
+
+  scenario:5:after:
+    desc: Run Scenario 5 (Multi Producers/Consumers) - After
+    cmd: npm run scenario:5:after
+
+  scenario:6:before:
+    desc: Run Scenario 6 (Exactly Once) - Before
+    cmd: npm run scenario:6:before
+
+  scenario:6:after:
+    desc: Run Scenario 6 (Exactly Once) - After
+    cmd: npm run scenario:6:after
+
+  all:before:
+    desc: Run all scenarios - Before implementations
+    cmd: npm run all:before
+
+  all:after:
+    desc: Run all scenarios - After implementations
+    cmd: npm run all:after
+
+  all:
+    desc: Run all scenarios - Both Before and After
+    cmd: npm run all
+
+  default:
+    desc: List all available tasks
+    cmd: task --list

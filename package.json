@@ -1,0 +1,29 @@
+{
+  "name": "kafka-scenarios-poc",
+  "version": "1.0.0",
+  "description": "Kafka Concepts PoC - Before and After implementations for 6 critical scenarios",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "scenario:1:before": "node scenarios/01-producer-acks/before.js",
+    "scenario:1:after": "node scenarios/01-producer-acks/after.js",
+    "scenario:2:before": "node scenarios/02-offset-commit/before.js",
+    "scenario:2:after": "node scenarios/02-offset-commit/after.js",
+    "scenario:3:before": "node scenarios/03-partitioning-scaling/before.js",
+    "scenario:3:after": "node scenarios/03-partitioning-scaling/after.js",
+    "scenario:4:before": "node scenarios/04-rebalances/before.js",
+    "scenario:4:after": "node scenarios/04-rebalances/after.js",
+    "scenario:5:before": "node scenarios/05-multi-producers-consumers/before.js",
+    "scenario:5:after": "node scenarios/05-multi-producers-consumers/after.js",
+    "scenario:6:before": "node scenarios/06-exactly-once/before.js",
+    "scenario:6:after": "node scenarios/06-exactly-once/after.js",
+    "all:before": "node run-all.js before",
+    "all:after": "node run-all.js after",
+    "all": "node run-all.js both"
+  },
+  "dependencies": {
+    "kafkajs": "^2.2.4",
+    "express": "^4.18.2",
+    "cors": "^2.8.5"
+  }
+}
